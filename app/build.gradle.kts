@@ -2,7 +2,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     id("org.jetbrains.kotlin.kapt")
-
+    // Add the Google services Gradle plugin
+    id("com.google.gms.google-services")
 
 }
 
@@ -53,6 +54,7 @@ dependencies {
     implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.androidx.legacy.support.v4)
     implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.activity)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -71,6 +73,32 @@ dependencies {
     implementation ("com.github.bumptech.glide:glide:4.16.0")
     implementation ("com.github.bumptech.glide:gifdecoder:4.16.0")
 //    kapt ("com.github.bumptech.glide:compiler:4.16.0")
+
+
+    // Import the Firebase BoM
+//    implementation(platform("com.google.firebase:firebase-bom:34.1.0"))
+
+    // Import the Firebase BoM
+        implementation(platform("com.google.firebase:firebase-bom:33.13.0"))
+
+
+
+    // When using the BoM, don't specify versions in Firebase dependencies
+    implementation("com.google.firebase:firebase-analytics")
+
+    // Firebase Auth
+    implementation("com.google.firebase:firebase-auth-ktx")
+
+    // Google Sign-In
+    implementation("com.google.android.gms:play-services-auth:20.7.0")
+
+
+    //Added - Credential Manager (Google Sign In Instructions)
+    implementation("androidx.credentials:credentials:1.6.0-alpha04")
+    implementation("androidx.credentials:credentials-play-services-auth:1.6.0-alpha04")
+
+    implementation ("com.google.android.libraries.identity.googleid:googleid:1.1.0")
+
 
 
 }
