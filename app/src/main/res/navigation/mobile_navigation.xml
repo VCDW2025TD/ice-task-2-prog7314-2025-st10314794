@@ -27,6 +27,19 @@
         android:name="com.example.memestreamproto.ui.FeedFragment"
         android:label="fragment_feed_list"
         tools:layout="@layout/fragment_feed_list" />
+
+    <fragment
+        android:id="@+id/createMemeFragment"
+        android:name="com.example.memestreamproto.ui.CreateMemeFragment"
+        android:label="fragment_create_meme"
+        tools:layout="@layout/fragment_create_meme" />
+
+    <fragment
+        android:id="@+id/mapFragment"
+        android:name="com.example.memestreamproto.ui.MapFragment"
+        android:label="fragment_map"
+        tools:layout="@layout/fragment_map" />
+
     <fragment
         android:id="@+id/profilePageFragment"
         android:name="com.example.memestreamproto.ui.profile.ProfilePageFragment"

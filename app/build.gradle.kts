@@ -55,6 +55,7 @@ dependencies {
     implementation(libs.androidx.legacy.support.v4)
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.activity)
+    implementation(libs.play.services.location)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -99,6 +100,12 @@ dependencies {
 
     implementation ("com.google.android.libraries.identity.googleid:googleid:1.1.0")
 
+    //added
+    implementation ("com.google.android.libraries.places:places:2.5.0")
+
+
+    //added - photo overlaying and stuff
+    implementation ("com.burhanrashid52:photoeditor:3.0.2")
 
 
 }
