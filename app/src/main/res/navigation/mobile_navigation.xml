@@ -24,7 +24,7 @@
         tools:layout="@layout/fragment_notifications" />
     <fragment
         android:id="@+id/feedFragment"
-        android:name="com.example.memestreamproto.ui.FeedFragment"
+        android:name="com.example.memestreamproto.ui.feed.FeedFragment"
         android:label="fragment_feed_list"
         tools:layout="@layout/fragment_feed_list" />
 

@@ -1,4 +1,4 @@
-package com.example.memestreamproto.ui
+package com.example.memestreamproto.ui.feed
 
 import android.view.LayoutInflater
 import android.view.View

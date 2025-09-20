@@ -1,5 +1,8 @@
 package com.example.memestreamproto.data
 
+import androidx.room.Entity
+
+@Entity
 data class MemePost(
     val userId: String,
     val imageUrl: String,

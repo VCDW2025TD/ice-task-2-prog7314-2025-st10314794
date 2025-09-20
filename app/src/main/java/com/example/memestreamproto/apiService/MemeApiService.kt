@@ -12,4 +12,6 @@ interface MemeApiService {
     suspend fun postMeme(
         @Body memePost: MemePost
     ): Response<MemePost>
+
+
 }

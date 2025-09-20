@@ -56,6 +56,9 @@ dependencies {
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.activity)
     implementation(libs.play.services.location)
+    implementation(libs.androidx.room.runtime.android)
+    implementation(libs.androidx.fragment.ktx)
+//    implementation(libs.firebase.firestore.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -90,6 +93,9 @@ dependencies {
     // Firebase Auth
     implementation("com.google.firebase:firebase-auth-ktx")
 
+    // Firestore
+    implementation("com.google.firebase:firebase-firestore-ktx")
+
     // Google Sign-In
     implementation("com.google.android.gms:play-services-auth:20.7.0")
 
@@ -107,5 +113,11 @@ dependencies {
     //added - photo overlaying and stuff
     implementation ("com.burhanrashid52:photoeditor:3.0.2")
 
+
+    //room
+    //added
+    implementation("androidx.room:room-runtime:2.5.2")
+    kapt("androidx.room:room-compiler:2.5.2")
+    implementation ("androidx.room:room-ktx:2.5.2")
 
 }

@@ -21,19 +21,21 @@ import com.example.memestreamproto.databinding.ActivityLoginBinding
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
-import com.google.firebase.Firebase
-import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.auth
+import com.google.firebase.firestore.ktx.firestore
 import kotlinx.coroutines.launch
+
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
 
     private val fbWebClientID = "88234076562-gu1p8smvsvf991qtnon2b3r54g29je11.apps.googleusercontent.com"
-    private val auth: FirebaseAuth = Firebase.auth
+    private val auth: FirebaseAuth = com.google.firebase.Firebase.auth
+    private val firestore = com.google.firebase.ktx.Firebase.firestore
     private lateinit var  credentialManager: CredentialManager
 
 
@@ -47,7 +49,7 @@ class LoginActivity : AppCompatActivity() {
 
 
         binding = ActivityLoginBinding.inflate(layoutInflater)
-        FirebaseApp.initializeApp(applicationContext)
+//        FirebaseApp.initializeApp(applicationContext)
 
 
         binding.googleSignInButton.setOnClickListener {
@@ -130,6 +132,9 @@ class LoginActivity : AppCompatActivity() {
                             Log.d("LoginActivity", "Biometric available and enrolled")
                             Toast.makeText(this, "Biometric available", Toast.LENGTH_SHORT).show()
 
+                            if (user !=null)
+                            saveUserToFirestore(user)
+
                             //added --changed from og
 
                             if (checkBiometricAvailability()){
@@ -158,6 +163,31 @@ class LoginActivity : AppCompatActivity() {
                 }
             }
     }
+
+
+    ///added from GOT- To address adding users who google sso to firestore - QUICK RESR
+    private fun saveUserToFirestore(user: FirebaseUser) {
+        val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+        val userRef = db.collection("users").document(user.uid)
+
+        val userData = hashMapOf(
+            "uid" to user.uid,
+            "name" to (user.displayName ?: ""),
+            "email" to (user.email ?: ""),
+            "photoUrl" to (user.photoUrl?.toString() ?: ""),
+            "createdAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+        )
+
+        // Merge so we don’t overwrite existing data on repeat logins
+        userRef.set(userData, com.google.firebase.firestore.SetOptions.merge())
+            .addOnSuccessListener {
+                Log.d(TAG, "User saved to Firestore")
+            }
+            .addOnFailureListener { e ->
+                Log.e(TAG, "Error saving user", e)
+            }
+    }
+
 
     private fun checkBiometricAvailability(): Boolean{
         val biometricManager = BiometricManager.from(this)
