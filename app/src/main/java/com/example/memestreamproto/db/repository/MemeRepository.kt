@@ -4,9 +4,8 @@ import com.example.memestreamproto.apiService.ApiService
 import com.example.memestreamproto.apiService.MemeApiService
 import com.example.memestreamproto.data.Gif
 import com.example.memestreamproto.data.MemePost
-import com.example.memestreamproto.db.daos.MemeDAO
+import com.example.memestreamproto.db.daos.MemeDao
 import com.example.memestreamproto.db.entities.MemeEntity
-import kotlinx.coroutines.flow.first
 
 //class MemeRepository(
 //    private val memeDao: MemeDAO
@@ -62,13 +61,13 @@ import kotlinx.coroutines.flow.first
 
 
 class MemeRepository(
-    private val memeDao: MemeDAO,
+    private val memeDao: MemeDao,
     private val apiService: ApiService,
     private val postApiService: MemeApiService
 
 ) {
 
-    fun getAllMemes() = memeDao.getAllMemes()
+    suspend fun getAllMemes() = memeDao.getAllMemes()
 
 //    suspend fun fetchMemes(isOnline: Boolean): List<MemeEntity> {
 //        return if (isOnline) {
@@ -104,73 +103,103 @@ class MemeRepository(
             synced = true
         )
     }
-    suspend fun fetchMemes(isOnline: Boolean): List<MemeEntity> {
+//    suspend fun fetchMemes(isOnline: Boolean): List<MemeEntity> {
+//        return if (isOnline) {
+//            try {
+//                val response = apiService.getTrending()
+//                val gifs = response.data
+//
+//                // Save to Room
+//                gifs.forEach { memeDao.insertMeme(it.toEntity()) }
+//
+//                gifs.map { it.toEntity() }
+//            } catch (e: Exception) {
+//                memeDao.getAllMemes().first() // offline fallback
+//            }
+//        } else {
+//            memeDao.getAllMemes().first()
+//        }
+//    }
+
+
+//    suspend fun createMeme(meme: MemeEntity, isOnline: Boolean) {
+//        if (isOnline) {
+//            try {
+//                val response = postApiService.postMeme(
+//                    MemePost(
+//                        meme.userId,
+//                        meme.imageUrl,
+//                        meme.caption,
+//                        meme.lat,
+//                        meme.lng,
+//                        meme.timestamp.toString()
+//                    )
+//                )
+//                if (response.isSuccessful) {
+//                    memeDao.insertMeme(meme.copy(synced = true))
+//                } else {
+//                    memeDao.insertMeme(meme) // save as unsynced
+//                }
+//            } catch (e: Exception) {
+//                memeDao.insertMeme(meme) // offline fallback
+//            }
+//        } else {
+//            memeDao.insertMeme(meme) // offline
+//        }
+//    }
+
+//    suspend fun syncMemes() {
+////        val unsynced = memeDao.getUnsyncedMemes()
+//        //With Flow
+//        val unsynced = memeDao.getUnsyncedMemes().first() // collect first emission
+//        for (meme in unsynced) {
+//            try {
+//                val response = postApiService.postMeme(
+//                    MemePost(
+//                        meme.userId,
+//                        meme.imageUrl,
+//                        meme.caption,
+//                        meme.lat,
+//                        meme.lng,
+//                        meme.timestamp.toString()
+//                    )
+//                )
+//                if (response.isSuccessful) {
+//                    memeDao.updateMeme(meme.copy(synced = true))
+//                }
+//            } catch (e: Exception) {
+//                // keep unsynced
+//            }
+//        }
+//    }
+
+
+
+    //added tjghfjdhfjdfhn
+    suspend fun getMemes(isOnline: Boolean): List<MemePost> {
         return if (isOnline) {
             try {
                 val response = apiService.getTrending()
-                val gifs = response.data
-
-                // Save to Room
-                gifs.forEach { memeDao.insertMeme(it.toEntity()) }
-
-                gifs.map { it.toEntity() }
+                val memes = response.data.map { gif ->
+                    MemePost(
+                        userId = "giphy",
+                        imageUrl = gif.images.original.url,
+                        caption = gif.title ?: "",
+                        lat = null,
+                        lng = null,
+                        timestamp = System.currentTimeMillis().toString(),
+                        synced = true
+                    )
+                }
+                // cache in DB
+                memeDao.insertAll(memes)
+                memes
             } catch (e: Exception) {
-                memeDao.getAllMemes().first() // offline fallback
+                // fallback to DB
+                memeDao.getAllMemes()
             }
         } else {
-            memeDao.getAllMemes().first()
-        }
-    }
-
-
-    suspend fun createMeme(meme: MemeEntity, isOnline: Boolean) {
-        if (isOnline) {
-            try {
-                val response = postApiService.postMeme(
-                    MemePost(
-                        meme.userId,
-                        meme.imageUrl,
-                        meme.caption,
-                        meme.lat,
-                        meme.lng,
-                        meme.timestamp.toString()
-                    )
-                )
-                if (response.isSuccessful) {
-                    memeDao.insertMeme(meme.copy(synced = true))
-                } else {
-                    memeDao.insertMeme(meme) // save as unsynced
-                }
-            } catch (e: Exception) {
-                memeDao.insertMeme(meme) // offline fallback
-            }
-        } else {
-            memeDao.insertMeme(meme) // offline
-        }
-    }
-
-    suspend fun syncMemes() {
-//        val unsynced = memeDao.getUnsyncedMemes()
-        //With Flow
-        val unsynced = memeDao.getUnsyncedMemes().first() // collect first emission
-        for (meme in unsynced) {
-            try {
-                val response = postApiService.postMeme(
-                    MemePost(
-                        meme.userId,
-                        meme.imageUrl,
-                        meme.caption,
-                        meme.lat,
-                        meme.lng,
-                        meme.timestamp.toString()
-                    )
-                )
-                if (response.isSuccessful) {
-                    memeDao.updateMeme(meme.copy(synced = true))
-                }
-            } catch (e: Exception) {
-                // keep unsynced
-            }
+            memeDao.getAllMemes()
         }
     }
 }

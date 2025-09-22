@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace = "com.example.memestreamproto"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.memestreamproto"
@@ -116,8 +116,8 @@ dependencies {
 
     //room
     //added
-    implementation("androidx.room:room-runtime:2.5.2")
-    kapt("androidx.room:room-compiler:2.5.2")
-    implementation ("androidx.room:room-ktx:2.5.2")
+    implementation("androidx.room:room-runtime:2.8.0")
+    kapt("androidx.room:room-compiler:2.8.0")
+    implementation ("androidx.room:room-ktx:2.8.0")
 
 }
